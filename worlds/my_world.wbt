@@ -1,0 +1,23 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/floors/protos/CircleArena.proto"
+EXTERNPROTO "../protos/FRIDA.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.014371345351122363 0.020965691400275863 -0.99967689991162 5.081069194229256
+  position -0.9787301443049935 -3.056867686818234 0.4611692028410051
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+CircleArena {
+}
+
+FRIDA {
+  controller "<extern>"
+}

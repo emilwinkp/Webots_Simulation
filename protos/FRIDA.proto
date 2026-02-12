@@ -1,0 +1,707 @@
+#VRML_SIM R2023b utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the FRIDA
+# Extracted from: /home/emil/ros2_ws/src/my_package/urdf/TMR2025/frida_final.urdf
+
+PROTO FRIDA [
+  field  SFVec3f     translation     0 0 0.2
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "FRIDA"  # Is `Robot.name`.
+  field  SFString    controller      "extern"   # Is `Robot.controller`.
+  field  MFString    controllerArgs  []       # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""       # Is `Robot.customData`.
+  field  SFBool      supervisor      TRUE    # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE     # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE    # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Solid {
+        children [
+          Shape {
+            castShadows FALSE
+            appearance PBRAppearance {
+              baseColor 0.500000 0.500000 0.500000
+              roughness 1.000000
+              metalness 0
+            }
+            # Commented since it may be used for support
+            #geometry Box {
+            #   size 0.500000 0.400000 0.200000
+            #}
+          }
+          Solid {
+            translation 0.004976 0.000000 0.440000
+            rotation 0.000000 0.000000 1.000000 1.570000
+            children [
+              Shape {
+                castShadows FALSE
+                appearance DEF White PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF link_base Mesh {
+                  url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link_base.stl"
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0.000000 0.000000 1.000000
+                  anchor 0.000000 0.000000 0.267000
+                  dampingConstant 1.0
+                  staticFriction 1.0
+                }
+                device [
+                  RotationalMotor {
+                    name "joint1"
+                    maxVelocity 3.14
+                    minPosition -6.283185307179586
+                    maxPosition 6.283185307179586
+                    maxTorque 50.0
+                  }
+                  PositionSensor {
+                    name "joint1_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.000000 0.000000 0.267000
+                  children [
+                    Shape {
+                      castShadows FALSE
+                      appearance USE White
+                      geometry DEF link1 Mesh {
+                        url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link1.stl"
+                      }
+                    }
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        axis 0.000000 1.000000 -0.000004
+                        dampingConstant 1.0
+                        staticFriction 1.0
+                      }
+                      device [
+                        RotationalMotor {
+                          name "joint2"
+                          maxVelocity 3.14
+                          minPosition -2.059
+                          maxPosition 2.0944
+                          maxTorque 50.0
+                        }
+                        PositionSensor {
+                          name "joint2_sensor"
+                        }
+                      ]
+                      endPoint Solid {
+                        rotation -1.000000 0.000000 0.000000 1.570800
+                        children [
+                          Shape {
+                            castShadows FALSE
+                            appearance USE White
+                            geometry DEF link2 Mesh {
+                              url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link2.stl"
+                            }
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0.000000 0.000000 1.000000
+                              anchor 0.053500 -0.284500 0.000000
+                              dampingConstant 1.0
+                              staticFriction 1.0
+                            }
+                            device [
+                              RotationalMotor {
+                                name "joint3"
+                                maxVelocity 3.14
+                                minPosition -3.927
+                                maxPosition 0.19198
+                                maxTorque 32.0
+                              }
+                              PositionSensor {
+                                name "joint3_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 0.053500 -0.284500 0.000000
+                              children [
+                                Shape {
+                                  castShadows FALSE
+                                  appearance USE White
+                                  geometry DEF link3 Mesh {
+                                    url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link3.stl"
+                                  }
+                                }
+                                HingeJoint {
+                                  jointParameters HingeJointParameters {
+                                    axis 0.000000 1.000000 -0.000004
+                                    anchor 0.077500 0.342500 0.000000
+                                    dampingConstant 1.0
+                                    staticFriction 1.0
+                                  }
+                                  device [
+                                    RotationalMotor {
+                                      name "joint4"
+                                      maxVelocity 3.14
+                                      minPosition -6.283185307179586
+                                      maxPosition 6.283185307179586
+                                      maxTorque 32.0
+                                    }
+                                    PositionSensor {
+                                      name "joint4_sensor"
+                                    }
+                                  ]
+                                  endPoint Solid {
+                                    translation 0.077500 0.342500 0.000000
+                                    rotation -1.000000 0.000000 0.000000 1.570800
+                                    children [
+                                      Shape {
+                                        castShadows FALSE
+                                        appearance USE White
+                                        geometry DEF link4 Mesh {
+                                          url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link4.stl"
+                                        }
+                                      }
+                                      HingeJoint {
+                                        jointParameters HingeJointParameters {
+                                          axis 0.000000 -1.000000 -0.000004
+                                          dampingConstant 1.0
+                                          staticFriction 1.0
+                                        }
+                                        device [
+                                          RotationalMotor {
+                                            name "joint5"
+                                            maxVelocity 3.14
+                                            minPosition -1.69297
+                                            maxPosition 3.141592653589793
+                                            maxTorque 32.0
+                                          }
+                                          PositionSensor {
+                                            name "joint5_sensor"
+                                          }
+                                        ]
+                                        endPoint Solid {
+                                          rotation 1.000000 0.000000 0.000000 1.570800
+                                          children [
+                                            Shape {
+                                              castShadows FALSE
+                                              appearance USE White
+                                              geometry DEF link5 Mesh {
+                                                url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link5.stl"
+                                              }
+                                            }
+                                            HingeJoint {
+                                              jointParameters HingeJointParameters {
+                                                axis 0.000000 1.000000 -0.000004
+                                                anchor 0.076000 0.097000 0.000000
+                                                dampingConstant 1.0
+                                                staticFriction 1.0
+                                              }
+                                              device [
+                                                RotationalMotor {
+                                                  name "joint6"
+                                                  maxVelocity 3.14
+                                                  minPosition -6.283185307179586
+                                                  maxPosition 6.283185307179586
+                                                  maxTorque 20.0
+                                                }
+                                                PositionSensor {
+                                                  name "joint6_sensor"
+                                                }
+                                              ]
+                                              endPoint Solid {
+                                                translation 0.076000 0.097000 0.000000
+                                                rotation -1.000000 0.000000 0.000000 1.570800
+                                                children [
+                                                  Shape {
+                                                    castShadows FALSE
+                                                    appearance DEF Silver PBRAppearance {
+                                                      baseColor 0.500000 0.500000 0.500000
+                                                      roughness 1.000000
+                                                      metalness 0
+                                                    }
+                                                    geometry DEF link6 Mesh {
+                                                      url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/xarm6/visual/link6.stl"
+                                                    }
+                                                  }
+                                                  Solid {
+                                                    translation 0.0000 0.0000 0.0000
+                                                    rotation 0.0000 0.0000 1.0000 -0.7854
+                                                    children [
+                                                      Shape {
+                                                        castShadows FALSE 
+                                                        appearance USE White
+                                                        geometry DEF gripper Mesh {
+                                                          url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/Gripper/Custom/gripper.STL"
+                                                        }
+                                                      }
+                                                      SliderJoint {
+                                                        jointParameters JointParameters {
+                                                          axis 1 0 0 
+                                                          minStop 0
+                                                          maxStop 0.056
+                                                          }
+                                                        device[
+                                                          LinearMotor {
+                                                            name "right_finger"
+                                                          }
+                                                        ]
+                                                        endPoint Solid {
+                                                            translation -0.069 0 0.017
+                                                            rotation 0 0 1 0
+                                                            children [
+                                                              Shape {
+                                                                castShadows FALSE
+                                                                appearance USE White
+                                                                geometry DEF right_finger Mesh{
+                                                                  url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/Gripper/Custom/right_finger.STL"
+                                                                }
+                                                              }
+                                                            ]
+                                                            name "right_finger"
+                                                            boundingObject USE right_finger
+                                                            physics Physics {
+                                                              density -1
+                                                              mass 0.1028
+                                                              centerOfMass [ -0.0042467 -4.6842E-05 0.048292 ]
+                                                              inertiaMatrix [
+                                                                8.1099e-05 7.2688e-05 1.8782e-05
+                                                                3.8202e-08 1.9384e-06 2.3121e-07
+                                                              ]
+                                                            }
+                                                          }
+                                                      }
+                                                      SliderJoint {
+                                                        jointParameters JointParameters {
+                                                          axis -1 0 0 
+                                                          minStop 0
+                                                          maxStop 0.056
+                                                          }
+                                                        device [
+                                                          LinearMotor {
+                                                            name "left_finger"
+                                                          }
+                                                        ]
+                                                        endPoint Solid {
+                                                          translation 0.069 0 0.017
+                                                          rotation 0 0 1 0
+                                                          children [
+                                                          Shape {
+                                                            castShadows FALSE
+                                                            appearance USE White
+                                                            geometry DEF left_finger Mesh {
+                                                              url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/Gripper/Custom/left_finger.STL"
+                                                            }
+                                                          }
+                                                        ]
+                                                        name "left_finger"
+                                                        boundingObject USE left_finger
+                                                        physics Physics {
+                                                          density -1
+                                                          mass 0.1028
+                                                          centerOfMass [0.0042467 4.6842e-05 0.048292]
+                                                          inertiaMatrix [
+                                                            8.1099e-05 7.2688e-05 1.8782e-05
+                                                            3.8202e-08 -1.9384e-06 2.3123e-07
+                                                          ]
+                                                        }
+                                                        }
+                                                      }
+                                                      Camera {
+                                                        translation 0 -0.095626 -0.005
+                                                        rotation 0.57735 0.57735 0.57735 2.0944
+                                                        name "zed_camera"
+                                                        fieldOfView 1.91986
+                                                        width 1280
+                                                        height 720
+                                                      }
+                                                    ]
+                                                    name "gripper"
+                                                    boundingObject USE gripper
+                                                    physics Physics {
+                                                      density -1
+                                                      mass 0.43538
+                                                      centerOfMass [ 0.00033783 -0.0065249 0.0057345 ]
+                                                    }
+                                                  }
+                                                ]
+                                                name "link6"
+                                                boundingObject DEF end_tool Mesh {
+                                                  url "/home/emil/ros2_ws/install/xarm_description/share/xarm_description/meshes/end_tool/collision/end_tool.stl"
+                                                }
+                                                physics Physics {
+                                                  density -1
+                                                  mass 0.170000
+                                                  centerOfMass [ 0.000000 -0.006770 -0.010980 ]
+                                                  inertiaMatrix [
+                                                    9.300000e-05 5.870000e-05 1.320000e-04
+                                                    -0.000000e+00 -0.000000e+00 -3.600000e-06
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          ]
+                                          name "link5"
+                                          boundingObject USE link5
+                                          physics Physics {
+                                            density -1
+                                            mass 1.338540
+                                            centerOfMass [ 0.065100 0.030960 0.003150 ]
+                                            inertiaMatrix [
+                                              1.463780e-03 1.841920e-03 2.333524e-03
+                                              -4.506240e-04 2.843060e-04 1.308660e-04
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                    name "link4"
+                                    boundingObject USE link4
+                                    physics Physics {
+                                      density -1
+                                      mass 1.319200
+                                      centerOfMass [ -0.000180 0.017980 -0.022910 ]
+                                      inertiaMatrix [
+                                        4.896000e-03 4.456940e-03 1.343320e-03
+                                        -6.925000e-06 -1.418000e-05 -2.318600e-04
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                              name "link3"
+                              boundingObject USE link3
+                              physics Physics {
+                                density -1
+                                mass 1.875000
+                                centerOfMass [ 0.070410 0.116310 0.010700 ]
+                                inertiaMatrix [
+                                  6.348300e-03 3.797580e-03 5.957680e-03
+                                  -1.539700e-03 9.685800e-04 1.865670e-03
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                        name "link2"
+                        boundingObject USE link2
+                        physics Physics {
+                          density -1
+                          mass 2.267500
+                          centerOfMass [ 0.038810 -0.227830 0.034960 ]
+                          inertiaMatrix [
+                            2.831578e-02 5.800000e-03 2.734470e-02
+                            5.000000e-03 6.654600e-04 -4.574100e-03
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                  name "link1"
+                  boundingObject USE link1
+                  physics Physics {
+                    density -1
+                    mass 2.381400
+                    centerOfMass [ 0.000220 0.029510 -0.012400 ]
+                    inertiaMatrix [
+                      5.856200e-03 5.031600e-03 3.536652e-03
+                      -1.790000e-05 3.550000e-06 -8.883360e-04
+                    ]
+                  }
+                }
+              }
+            ]
+            name "link_base"
+            boundingObject USE link_base
+            physics Physics {
+              density -1
+              mass 2.700000
+              centerOfMass [ 0.000000 0.000000 0.091030 ]
+              inertiaMatrix [
+                4.948750e-03 4.941740e-03 2.219000e-03
+                -3.500000e-06 1.250000e-05 1.670000e-06
+              ]
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.000000 1.000000 -0.000004
+              anchor -0.075244 -0.166000 -0.077500
+            }
+            device [
+              RotationalMotor {
+                name "rightwheel"
+                maxTorque 10000
+              }
+              PositionSensor {
+                name "rightwheel_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation -0.075244 -0.166000 -0.077500
+              rotation -1.000000 0.000000 0.000000 1.570800
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance DEF right_wheel_material PBRAppearance {
+                    baseColor 0.102000 0.102000 0.102000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry DEF right_wheel Mesh {
+                    url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/right_wheel.STL"
+                  }
+                }
+              ]
+              name "right_wheel"
+              boundingObject USE right_wheel
+              physics Physics {
+                density -1
+                mass 100.528919
+                centerOfMass [ 0.000000 -0.000000 -0.000000 ]
+                inertiaMatrix [
+                  6.313100e-04 6.313100e-04 1.121600e-03
+                  6.143016e-41 -1.720504e-18 1.338856e-36
+                ]
+              }
+            }
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0.000000 1.000000 -0.000004
+              anchor -0.075244 0.166000 -0.077500
+            }
+            device [
+              RotationalMotor {
+                name "leftwheel"
+                maxTorque 10000
+              }
+              PositionSensor {
+                name "leftwheel_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation -0.075244 0.166000 -0.077500
+              rotation -1.000000 0.000000 0.000000 1.570800
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance DEF left_wheel_material PBRAppearance {
+                    baseColor 0.102000 0.102000 0.102000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry DEF left_wheel Mesh {
+                    url "/home/emil//ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/left_wheel.STL"
+                  }
+                }
+              ]
+              name "left_wheel"
+              boundingObject USE left_wheel
+              physics Physics {
+                density -1
+                mass 100.528919
+                centerOfMass [ -0.000000 -0.000000 -0.000000 ]
+                inertiaMatrix [
+                  6.313100e-04 6.313100e-04 1.121600e-03
+                  6.143016e-41 -1.720504e-18 1.338856e-36
+                ]
+              }
+            }
+          }
+          Solid {
+            translation 0.110000 0.100000 -0.090000
+            children [
+              Shape {
+                castShadows FALSE
+                appearance DEF black PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry Sphere {
+                  radius 0.05
+                }
+              }
+            ]
+            name "caster_wheel_left"
+            boundingObject Sphere {
+              radius 0.05
+            }
+            physics Physics {
+              density -1
+              mass 0.100000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-04 1.000000e-04 1.000000e-04
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+          Solid {
+            translation 0.110000 -0.100000 -0.090000
+            children [
+              Shape {
+                castShadows FALSE
+                appearance USE black
+                geometry Sphere {
+                  radius 0.05
+                }
+              }
+            ]
+            name "caster_wheel_right"
+            boundingObject Sphere {
+              radius 0.05
+            }
+            physics Physics {
+              density -1
+              mass 0.100000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-04 1.000000e-04 1.000000e-04
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+          Solid {
+            translation 0.150260 0.000000 0.002000
+            rotation 0.000000 0.000000 1.000000 1.570000
+            children [
+              Shape {
+                castShadows FALSE
+                appearance DEF laser_material PBRAppearance {
+                  baseColor 0.102000 0.102000 0.102000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF LIDAR Mesh {
+                  url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/LIDAR.STL"
+                }
+              }
+              Lidar {
+                name "laser"
+                fieldOfView 6.280000
+                horizontalResolution 360
+                numberOfLayers 1
+                minRange 0.080000
+                maxRange 12.000000
+              }
+            ]
+            name "laser"
+            boundingObject USE LIDAR
+            physics Physics {
+              density -1
+              mass 0.096211
+              centerOfMass [ -0.000000 0.000000 -0.012500 ]
+              inertiaMatrix [
+                3.447600e-05 3.447600e-05 5.892900e-05
+                -1.325500e-52 6.009900e-37 8.134200e-38
+              ]
+            }
+          }
+          Solid {
+            translation 0.150260 0.000000 0.002000
+            rotation -0.000000 -0.000007 -1.000000 1.571593
+            name "imu_base"
+            physics Physics {
+              density -1
+              mass 0.096211
+              centerOfMass [ 0.000000 0.000000 -0.012500 ]
+              inertiaMatrix [
+                3.447600e-05 3.447600e-05 5.892900e-05
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+          Solid {
+            translation 0.140953 0.000000 0.428947
+            children [
+              Shape {
+                castShadows FALSE
+                appearance DEF intel_realsense_material PBRAppearance {
+                  baseColor 0.776000 0.757000 0.737000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF intel_realsense Mesh {
+                  url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/intel_realsense.STL"
+                }
+              }
+            ]
+            name "intel_realsense"
+            boundingObject USE intel_realsense
+            physics Physics {
+              density -1
+              mass 0.048201
+              centerOfMass [ -0.000277 -0.000000 -0.000065 ]
+              inertiaMatrix [
+                2.739100e-05 3.350600e-06 2.665200e-05
+                -4.259900e-07 5.143653e-08 -2.325000e-08
+              ]
+            }
+          }
+          Solid {
+            children [
+              Shape {
+                castShadows FALSE
+                appearance DEF yellow PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF base_link Mesh {
+                   url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/meshes_simplified/base_link.STL"
+                }
+              }
+              InertialUnit {
+                name "imu inertial"
+              }
+              Accelerometer {
+                name "imu accelerometer"
+              }
+              Gyro {
+                name "imu gyro"
+              }
+              Compass {
+                name "imu compass"
+              }
+            ]
+            name "imu_link"
+            physics Physics {
+              density -1
+              mass 0.010000
+              centerOfMass [ 0.000000 0.000000 0.000000 ]
+              inertiaMatrix [
+                1.000000e-05 1.000000e-05 1.000000e-05
+                0.000000e+00 0.000000e+00 0.000000e+00
+              ]
+            }
+          }
+        ]
+        name "base_link"
+        boundingObject DEF base_link Mesh {
+          url "/home/emil/ros2_ws/install/my_package/share/my_package/urdf/meshes/TMR2025/meshes_simplified/base_link.STL"
+        }
+        physics Physics {
+          density -1
+          mass 10.000000
+          centerOfMass [ -0.017897 -0.005922 0.125570 ]
+          inertiaMatrix [
+            6.753700e-01 6.155200e-01 6.591800e-01
+            -3.093500e-04 -2.585200e-03 -3.748000e-04
+          ]
+        }
+      }
+    ]
+    name IS name
+  }
+}

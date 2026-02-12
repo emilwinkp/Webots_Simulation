@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_footprint" />
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.017897 -0.0059216 0.12557" rpy="0 0 0" />
+      <mass value="10.0" /> 
+      <inertia ixx="0.67537" ixy="-0.00030935" ixz="-0.0025852"
+                iyy="0.61552" iyz="-0.0003748" izz="0.65918" />
+    </inertial>
+    <!--
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_package/urdf/meshes/TMR2025/base_link.STL" />
+      </geometry>
+      <material name="frida_color">
+        <color rgba="${material_rgba}" />
+      </material>
+    </visual>
+    -->
+    <visual>
+      <geometry>
+        <box size="0.5 0.4 0.2"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://my_package/urdf/meshes/TMR2025/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="xarm_base" />
+  <joint name="xarm_base_joint" type="fixed">
+    <origin xyz="0.0049756 0 0.44" rpy="0 0 1.57" />
+    <parent link="base_link" />
+    <child link="xarm_base" />
+  </joint>
+  
+</robot>
